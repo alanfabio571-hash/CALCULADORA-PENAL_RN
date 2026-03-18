@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://ryanrigoto.github.io/calculadoraPenalCivilMilitar/ -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Penal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link rel="stylesheet" href="./Calculadora Penal_files/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Calculadora Penal</h1>
+      </div>
+      <button id="btnLimpar" class="btn btn-secundario" type="button">Limpar</button>
+    </header>
+
+    <section class="main-grid">
+      <aside class="sidebar card">
+        <div class="field-group">
+          <label for="nome">Informe o nome do detento:</label>
+          <input id="nome" type="text" placeholder="Nome completo">
+        </div>
+
+        <div class="field-group">
+          <label for="cpf">Informe o CPF do detento:</label>
+          <input id="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00">
+        </div>
+
+        <div class="field-group">
+          <label for="busca">Buscar artigo:</label>
+          <input id="busca" type="text" placeholder="Ex.: 157, ameaça, desacato...">
+        </div>
+
+        <div class="totais">
+          <div><span>Artigos:</span><strong id="totalArtigos">0</strong></div>
+          <div><span>Serviços:</span><strong id="totalServicos">0 meses</strong></div>
+          <div><span>Multa:</span><strong id="totalMulta">R$ 0,00</strong></div>
+          <div><span>Fiança:</span><strong id="totalFianca">R$ 0,00</strong></div>
+        </div>
+
+        <div class="redutores">
+          <label class="checkbox"><input type="checkbox" id="reuPrimario"> RÉU PRIMÁRIO</label>
+          <label class="checkbox"><input type="checkbox" id="colaboracao"> COLABORAÇÃO</label>
+          <label class="checkbox"><input type="checkbox" id="advogado"> ADVOGADO</label>
+          <small>Toda e qualquer redução de pena somente deve ser aplicada na presença de um advogado.</small>
+        </div>
+
+        <div class="resumo-pena card interno">
+          <span>Pena base</span>
+          <strong id="penaBase">0 meses</strong>
+          <span>Pena reduzida</span>
+          <strong id="penaReduzida">0 meses</strong>
+        </div>
+
+        <section class="obs card interno obs-sidebar">
+          <h3>Observações</h3>
+          <ol>
+            <li>Inclua todos os artigos antes de selecionar as reduções.</li>
+            <li>Toda e qualquer redução de pena somente deve ser aplicada na presença de um advogado.</li>
+          </ol>
+        </section>
+      </aside>
+
+      <main class="content-center">
+        <section class="card artigos-card">
+          <div class="section-header">
+            <h2>Infrações e crimes</h2>
+            <span class="badge">Selecione os artigos</span>
+          </div>
+          <div id="listaArtigos" class="lista-artigos"><div class="categoria"><h3 class="categoria-titulo">Infrações leves</h3><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="1">
+        <div class="item-conteudo">
+          <strong>Art. 53</strong>
+          <span class="crime-nome">Pousar aeronaves em local proibido</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 14.000,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="2">
+        <div class="item-conteudo">
+          <strong>Art. 54</strong>
+          <span class="crime-nome">Poluição sonora</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 6.900,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="3">
+        <div class="item-conteudo">
+          <strong>Art. 56</strong>
+          <span class="crime-nome">Danos a terceiros</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 12.000,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="4">
+        <div class="item-conteudo">
+          <strong>Art. 108</strong>
+          <span class="crime-nome">Direção perigosa</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 6.500,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="5">
+        <div class="item-conteudo">
+          <strong>Art. 162</strong>
+          <span class="crime-nome">Dirigir sem habilitação</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 5.000,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="6">
+        <div class="item-conteudo">
+          <strong>Art. 172</strong>
+          <span class="crime-nome">Estacionar em local proibido</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 2.500,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="7">
+        <div class="item-conteudo">
+          <strong>Art. 244</strong>
+          <span class="crime-nome">Pilotar motocicleta sem o uso do capacete</span>
+          <span class="meta">
+            Serviços: 0 meses |
+            Multa: R$ 1.500,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label></div><div class="categoria"><h3 class="categoria-titulo">Crimes médios</h3><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="8">
+        <div class="item-conteudo">
+          <strong>Art. 02</strong>
+          <span class="crime-nome">Uso de máscara</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="9">
+        <div class="item-conteudo">
+          <strong>Art. 19</strong>
+          <span class="crime-nome">Porte de arma branca</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.500,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="10">
+        <div class="item-conteudo">
+          <strong>Art. 102</strong>
+          <span class="crime-nome">Fuga</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 2.500,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="11">
+        <div class="item-conteudo">
+          <strong>Art. 139</strong>
+          <span class="crime-nome">Calúnia, difamação e injúria</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 6.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="12">
+        <div class="item-conteudo">
+          <strong>Art. 147</strong>
+          <span class="crime-nome">Ameaça</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 7.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="13">
+        <div class="item-conteudo">
+          <strong>Art. 150</strong>
+          <span class="crime-nome">Invasão</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 3.300,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="14">
+        <div class="item-conteudo">
+          <strong>Art. 165</strong>
+          <span class="crime-nome">Dirigir sob efeito de álcool/drogas</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.500,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="15">
+        <div class="item-conteudo">
+          <strong>Art. 173</strong>
+          <span class="crime-nome">Racha / corrida ilegal</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.100,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="16">
+        <div class="item-conteudo">
+          <strong>Art. 251 §2</strong>
+          <span class="crime-nome">Posse/Porte de colete balístico</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.900,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="17">
+        <div class="item-conteudo">
+          <strong>Art. 287</strong>
+          <span class="crime-nome">Apologia ao crime</span>
+          <span class="meta">
+            Serviços: 5 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 6.100,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="18">
+        <div class="item-conteudo">
+          <strong>Art. 289</strong>
+          <span class="crime-nome">Posse de dinheiro sujo</span>
+          <span class="meta">
+            Serviços: 5 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 2.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="19">
+        <div class="item-conteudo">
+          <strong>Art. 330</strong>
+          <span class="crime-nome">Desobediência</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 8.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="20">
+        <div class="item-conteudo">
+          <strong>Art. 331</strong>
+          <span class="crime-nome">Desacato</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 13.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="21">
+        <div class="item-conteudo">
+          <strong>Art. 333</strong>
+          <span class="crime-nome">Tentativa de suborno</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 6.000,00
+          </span>
+        </div>
+      </label></div><div class="categoria"><h3 class="categoria-titulo">Crimes graves</h3><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="22">
+        <div class="item-conteudo">
+          <strong>Art. 14</strong>
+          <span class="crime-nome">Mal uso de arma com porte</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="23">
+        <div class="item-conteudo">
+          <strong>Art. 33</strong>
+          <span class="crime-nome">Tráfico de drogas</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.200,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="24">
+        <div class="item-conteudo">
+          <strong>Art. 129</strong>
+          <span class="crime-nome">Lesão corporal</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="25">
+        <div class="item-conteudo">
+          <strong>Art. 157 §2</strong>
+          <span class="crime-nome">Furto</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 6.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="26">
+        <div class="item-conteudo">
+          <strong>Art. 157 §3</strong>
+          <span class="crime-nome">Roubo a caixa registradora</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 2.900,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="27">
+        <div class="item-conteudo">
+          <strong>Art. 157 §4</strong>
+          <span class="crime-nome">Roubo a caixa eletrônico</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="28">
+        <div class="item-conteudo">
+          <strong>Art. 158</strong>
+          <span class="crime-nome">Extorsão</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.200,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="29">
+        <div class="item-conteudo">
+          <strong>Art. 180</strong>
+          <span class="crime-nome">Receptação</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="30">
+        <div class="item-conteudo">
+          <strong>Art. 251</strong>
+          <span class="crime-nome">Posse/Porte de explosivos</span>
+          <span class="meta">
+            Serviços: 5 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 3.300,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="31">
+        <div class="item-conteudo">
+          <strong>Art. 288</strong>
+          <span class="crime-nome">Associação criminosa</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 3.500,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="32">
+        <div class="item-conteudo">
+          <strong>Art. 298</strong>
+          <span class="crime-nome">Falsificação de documentos</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 3.500,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="33">
+        <div class="item-conteudo">
+          <strong>Art. 299</strong>
+          <span class="crime-nome">Falsidade ideológica</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="34">
+        <div class="item-conteudo">
+          <strong>Art. 334</strong>
+          <span class="crime-nome">Contrabando (itens ilegais)</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="35">
+        <div class="item-conteudo">
+          <strong>Art. 342</strong>
+          <span class="crime-nome">Falso testemunho</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 10.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="36">
+        <div class="item-conteudo">
+          <strong>Art. 358</strong>
+          <span class="crime-nome">Obstrução de justiça</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 5.000,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="37">
+        <div class="item-conteudo">
+          <strong>Art. 520</strong>
+          <span class="crime-nome">Multas pendentes</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 4.000,00
+          </span>
+        </div>
+      </label></div><div class="categoria"><h3 class="categoria-titulo">Crimes gravíssimos</h3><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="38">
+        <div class="item-conteudo">
+          <strong>Art. 15</strong>
+          <span class="crime-nome">Posse/Porte ilegal de arma de baixo calibre</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="39">
+        <div class="item-conteudo">
+          <strong>Art. 16</strong>
+          <span class="crime-nome">Posse/Porte de arma de alto calibre</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="40">
+        <div class="item-conteudo">
+          <strong>Art. 16 §1</strong>
+          <span class="crime-nome">Posse/Porte de arma restrita</span>
+          <span class="meta">
+            Serviços: 30 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="41">
+        <div class="item-conteudo">
+          <strong>Art. 18</strong>
+          <span class="crime-nome">Tráfico de armas</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="42">
+        <div class="item-conteudo">
+          <strong>Art. 33</strong>
+          <span class="crime-nome">Tráfico internacional</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="43">
+        <div class="item-conteudo">
+          <strong>Art. 57</strong>
+          <span class="crime-nome">Posse/Porte ilegal de munições</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="44">
+        <div class="item-conteudo">
+          <strong>Art. 59</strong>
+          <span class="crime-nome">Roubo a bancos</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="45">
+        <div class="item-conteudo">
+          <strong>Art. 60</strong>
+          <span class="crime-nome">Roubo à joalheria</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="46">
+        <div class="item-conteudo">
+          <strong>Art. 92 §1</strong>
+          <span class="crime-nome">Simulacro de arma</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="47">
+        <div class="item-conteudo">
+          <strong>Art. 129 §1</strong>
+          <span class="crime-nome">Tentativa de homicídio</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="48">
+        <div class="item-conteudo">
+          <strong>Art. 148</strong>
+          <span class="crime-nome">Sequestro</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="49">
+        <div class="item-conteudo">
+          <strong>Art. 148 §1</strong>
+          <span class="crime-nome">Extorsão mediante sequestro</span>
+          <span class="meta">
+            Serviços: 25 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="50">
+        <div class="item-conteudo">
+          <strong>Art. 157 §1</strong>
+          <span class="crime-nome">Roubo</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="51">
+        <div class="item-conteudo">
+          <strong>Art. 157 §5</strong>
+          <span class="crime-nome">Homicídio</span>
+          <span class="meta">
+            Serviços: 25 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="52">
+        <div class="item-conteudo">
+          <strong>Art. 157 §6</strong>
+          <span class="crime-nome">Latrocínio</span>
+          <span class="meta">
+            Serviços: 30 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="53">
+        <div class="item-conteudo">
+          <strong>Art. 157 §7</strong>
+          <span class="crime-nome">Roubo ao nióbio / galinheiro</span>
+          <span class="meta">
+            Serviços: 20 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="54">
+        <div class="item-conteudo">
+          <strong>Art. 157 §8</strong>
+          <span class="crime-nome">Roubo a loja de conveniência/armas</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="55">
+        <div class="item-conteudo">
+          <strong>Art. 157 §9</strong>
+          <span class="crime-nome">Roubo a residência</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="56">
+        <div class="item-conteudo">
+          <strong>Art. 171</strong>
+          <span class="crime-nome">Estelionato</span>
+          <span class="meta">
+            Serviços: 10 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label><label class="item-artigo">
+        <input type="checkbox" class="artigo-check" value="57">
+        <div class="item-conteudo">
+          <strong>Art. 351</strong>
+          <span class="crime-nome">Fuga da prisão / resgate</span>
+          <span class="meta">
+            Serviços: 15 meses |
+            Multa: R$ 0,00 |
+            Fiança: R$ 0,00
+          </span>
+        </div>
+      </label></div></div>
+        </section>
+      </main>
+
+      <aside class="content-right">
+        <section class="actions card">
+          <button id="btnPrisao" class="btn" type="button">PRISÃO</button>
+          <button id="btnPenaParcial" class="btn" type="button">PENA PARCIAL</button>
+          <button id="btnLiberdade" class="btn" type="button">LIBERDADE</button>
+          <button id="btnMultar" class="btn" type="button">MULTAR</button>
+        </section>
+
+        <section class="resultado card">
+          <div class="resultado-header">
+            <h2>Resultado</h2>
+            <button id="btnCopiar" class="btn btn-secundario" type="button">Copiar</button>
+          </div>
+          <textarea id="resultado" rows="14" placeholder="O resultado gerado aparecerá aqui."></textarea>
+        </section>
+
+        <section class="cards-resultado">
+          <article class="card-preview card">
+            <h3>PRISÃO</h3>
+            <p>Indivíduo será encaminhado à prisão para cumprir sua pena.</p>
+          </article>
+          <article class="card-preview card">
+            <h3>PENA PARCIAL</h3>
+            <p>Indivíduo encaminhado à prisão porém com redução da pena devido pagamento das penas afiançáveis.</p>
+          </article>
+          <article class="card-preview card">
+            <h3>LIBERDADE</h3>
+            <p>Indivíduo segue em liberdade por pagamento total da fiança.</p>
+          </article>
+          <article class="card-preview card">
+            <h3>MULTAR</h3>
+            <p>Indivíduo será autuado de acordo com suas infrações.</p>
+          </article>
+        </section>
+      </aside>
+    </section>
+  </div>
+
+  <script src="./Calculadora Penal_files/script.js.baixados"></script>
+
+
+</body></html>
